@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #f2f7f5;
+    color: #1a2e28;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #root {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Mapbox overrides */
+.mapboxgl-ctrl-logo { display: none !important; }
+.mapboxgl-ctrl-attrib { display: none !important; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f2f7f5; }
+::-webkit-scrollbar-thumb { background: #b8d4cb; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #0e745f; }
+
+/* Station popover */
+.station-popover {
+  position: absolute;
+  z-index: 10;
+  background: white;
+  border: 1px solid #daeae4;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(14, 116, 95, 0.12), 0 2px 8px rgba(0,0,0,0.08);
+  min-width: 280px;
+  max-width: 340px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+/* Drawer */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 31, 26, 0.4);
+  z-index: 40;
+  backdrop-filter: blur(2px);
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 420px;
+  max-width: 95vw;
+  background: white;
+  z-index: 50;
+  box-shadow: -8px 0 40px rgba(10, 31, 26, 0.15);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.drawer.open {
+  transform: translateX(0);
+}
+
+/* Table */
+.table-container {
+  overflow: auto;
+  flex: 1;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 900px;
+}
+th {
+  background: #f2f7f5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5a7a72;
+  padding: 10px 16px;
+  text-align: left;
+  border-bottom: 1px solid #daeae4;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+th:hover { color: #0e745f; }
+td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #f0f5f3;
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+tr:hover td { background: #f8fcfb; }
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.badge-confirmed { background: #d4f0e8; color: #0e745f; }
+.badge-lead { background: #fff3d4; color: #b07800; }
+.badge-inactive { background: #f0f0f0; color: #888; }
+
+/* Day tag */
+.day-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  background: #e8f4f1;
+  color: #0e745f;
+  margin: 1px;
+}
+
+/* Map cluster */
+.cluster-marker {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0e745f;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(14,116,95,0.4);
+  transition: transform 0.15s;
+}
+.cluster-marker:hover { transform: scale(1.1); }
+
+/* Form input */
+.input {
+  width: 100%;
+  border: 1px solid #daeae4;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  background: white;
+}
+.input:focus {
+  border-color: #0e745f;
+  box-shadow: 0 0 0 3px rgba(14, 116, 95, 0.1);
+}
+
+/* Client pin */
+.client-pin {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2.5px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  transition: transform 0.15s;
+}
+.client-pin:hover { transform: scale(1.2); }
+.pin-confirmed { background: #0e745f; }
+.pin-lead { background: #f59e0b; }
+.pin-inactive { background: #9ca3af; }
